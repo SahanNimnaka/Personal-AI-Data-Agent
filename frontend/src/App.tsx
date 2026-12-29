@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Layout, { type PageId } from './components/Layout';
 import { useDataset } from './context/DatasetContext';
 import AgentPage from './pages/AgentPage';
+import DashboardPage from './pages/DashboardPage';
 import ChartsPage from './pages/ChartsPage';
 import CorrelationsPage from './pages/CorrelationsPage';
 import DescriptivePage from './pages/DescriptivePage';
@@ -13,7 +14,7 @@ import ReportsPage from './pages/ReportsPage';
 import UploadPage from './pages/UploadPage';
 
 export default function App() {
-  const [page, setPage] = useState<PageId>('upload');
+  const [page, setPage] = useState<PageId>('dashboard');
   const { preview } = useDataset();
 
   return (
@@ -22,6 +23,7 @@ export default function App() {
       onNavigate={setPage}
       datasetLabel={preview?.filename ?? null}
     >
+      {page === 'dashboard' && <DashboardPage onNavigate={setPage} />}
       {page === 'upload' && <UploadPage />}
       {page === 'profile' && <ProfilePage />}
       {page === 'descriptive' && <DescriptivePage />}

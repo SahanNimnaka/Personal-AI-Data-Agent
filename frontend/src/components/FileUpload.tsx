@@ -30,6 +30,11 @@ export default function FileUpload() {
 
   return (
     <div className="space-y-4">
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">Bring your data to life</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Upload a dataset to get started</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Everything you need to understand your data in one focused workspace. CSV files up to 4 MB are supported.</p>
+      </div>
       <div
         onDragOver={(event) => {
           event.preventDefault();
@@ -43,7 +48,8 @@ export default function FileUpload() {
             : 'border-slate-300 bg-white'
         }`}
       >
-        <p className="text-lg font-semibold text-slate-700">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-600">⇧</div>
+        <p className="mt-4 text-lg font-semibold text-slate-800">
           Upload a CSV dataset
         </p>
         <p className="mt-1 text-sm text-slate-500">
